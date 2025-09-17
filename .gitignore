@@ -1,0 +1,25 @@
+# Python environment
+myenv/
+__pycache__/
+*.pyc
+
+# dotenv config
+.env
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+
+# Mac system files
+.DS_Store
+
+# Byte-compiled / optimized / DLL files
+*.pyo
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
