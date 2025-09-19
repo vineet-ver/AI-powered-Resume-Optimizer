@@ -1,25 +1,40 @@
-# Python environment
-myenv/
+# Python cache and compiled files
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+*.so
 
-# dotenv config
-.env
+# Virtual environment
+myenv/
+venv/
+env/
+.venv/
 
-# VS Code settings
+# Environment variables and secrets
+*.env
+.env.*
+
+# IDE/editor files
 .vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
 
 # Logs
 *.log
 
-# Mac system files
-.DS_Store
+# Pytest / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Byte-compiled / optimized / DLL files
-*.pyo
-*.pyd
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
 
-# Distribution / packaging
-build/
-dist/
-*.egg-info/
+# Render build artifacts
+render.yaml

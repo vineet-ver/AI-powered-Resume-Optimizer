@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Optimization Results</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial; background:#071130; color:#e6eef8; padding:28px; }
+    .container { max-width:900px; margin:0 auto; background: linear-gradient(180deg,#07133588,#071130); padding:24px; border-radius:12px; box-shadow: 0 10px 30px rgba(2,6,23,0.6);}
+    h1 { margin:0 0 8px 0; }
+    ul { margin-top:8px; }
+    pre { background: #021024; padding:12px; border-radius:8px; overflow:auto; }
+    a { color:#93c5fd; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Optimization Results</h1>
+    {{ formatted_suggestions | safe }}
+    {% if summary_html %}
+      {{ summary_html | safe }}
+    {% endif %}
+    <p><a href="/">Upload New Files</a></p>
+  </div>
+</body>
+</html>

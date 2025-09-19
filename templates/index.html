@@ -1,174 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jellyfish Chatbot</title>
-    <style>
-        body {
-            background-color: #1a1a2e;
-            color: #eee;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 700px;
-            margin: auto;
-            padding: 20px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #9b59b6;
-            font-weight: bold;
-        }
-
-        #chatbox {
-            border: 1px solid #6c5ce7;
-            border-radius: 12px;
-            background-color: #2c2c54;
-            height: 500px;
-            overflow-y: scroll;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 0 15px #9b59b6;
-        }
-
-        .user-message {
-            text-align: right;
-            background-color: #6c5ce7;
-            color: #fff;
-            padding: 10px;
-            border-radius: 10px;
-            margin: 5px;
-            display: inline-block;
-            max-width: 70%;
-            word-wrap: break-word;
-        }
-
-        .bot-message {
-            text-align: left;
-            background-color: #341f97;
-            color: #fff;
-            padding: 10px;
-            border-radius: 10px;
-            margin: 5px;
-            display: inline-block;
-            max-width: 70%;
-            word-wrap: break-word;
-        }
-
-        #userInput {
-            width: 80%;
-            padding: 12px;
-            font-size: 16px;
-            border-radius: 8px;
-            border: none;
-            outline: none;
-        }
-
-        #sendButton {
-            padding: 12px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            background-color: #9b59b6;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            transition: background-color 0.3s ease;
-        }
-
-        #sendButton:hover {
-            background-color: #8e44ad;
-        }
-
-        .typing {
-            display: inline-block;
-            border-left: 2px solid #fff;
-            padding-left: 5px;
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
-            0% { opacity: 1; }
-            50% { opacity: 0.1; }
-            100% { opacity: 1; }
-        }
-
-        /* Jellyfish background visual effect */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center;
-            background-size: cover;
-            opacity: 0.1;
-            z-index: -1;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <title>Resume Optimizer</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial; background:#0f172a; color:#e6eef8; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; }
+    .card { background: linear-gradient(180deg,#11182788,#0b1227); padding:28px; border-radius:12px; box-shadow: 0 8px 30px rgba(2,6,23,0.6); width:480px; }
+    h1 { margin:0 0 12px 0; font-size:22px; color:#f8fafc;}
+    p { margin:8px 0; font-size:14px; color:#cbd5e1;}
+    input[type=file], textarea { width:100%; padding:8px; background:transparent; color:inherit; border:1px dashed #334155; border-radius:8px; margin-top:4px; }
+    textarea { min-height:120px; resize:vertical; }
+    input[type=submit] { margin-top:14px; width:100%; padding:10px; border-radius:10px; border:0; cursor:pointer; background:linear-gradient(90deg,#7c3aed,#a78bfa); color:white; font-weight:600; }
+    .hint { font-size:12px; color:#94a3b8; margin-top:6px; display:block;}
+    a.small { display:block; text-align:center; margin-top:12px; color:#93c5fd; text-decoration:none; font-size:13px; }
+  </style>
 </head>
-
 <body>
-    <h1>🪼 LLM Chatbot</h1>
+  <div class="card">
+    <h1>Resume Optimizer</h1>
+    <p>Upload your resume and paste the job description. The app will suggest missing keywords and improvements.</p>
 
-    <div id="chatbox"></div>
+    <form action="/optimize" method="post" enctype="multipart/form-data">
+      <label class="hint">Resume file</label>
+      <input type="file" name="resume_file" accept=".pdf,.docx,.txt" required>
 
-    <input type="text" id="userInput" placeholder="Type your message..." autofocus>
-    <button id="sendButton">Send</button>
+      <label class="hint" style="margin-top:10px;">Job description text</label>
+      <textarea name="job_description_text" placeholder="Paste job description here..." required></textarea>
 
-    <script>
-        const chatbox = document.getElementById('chatbox');
-        const userInput = document.getElementById('userInput');
-        const sendButton = document.getElementById('sendButton');
+      <input type="submit" value="Optimize Resume">
+    </form>
 
-        sendButton.addEventListener('click', sendMessage);
-        userInput.addEventListener('keypress', function (event) {
-            if (event.key === 'Enter') sendMessage();
-        });
-
-        function sendMessage() {
-            const message = userInput.value.trim();
-            if (message === '') return;
-
-            // Display user message
-            const userMessageDiv = document.createElement('div');
-            userMessageDiv.classList.add('user-message');
-            userMessageDiv.textContent = 'You: ' + message;
-            chatbox.appendChild(userMessageDiv);
-
-            userInput.value = '';
-            chatbox.scrollTop = chatbox.scrollHeight;
-
-            // Show typing indicator
-            const botTypingDiv = document.createElement('div');
-            botTypingDiv.classList.add('bot-message');
-            botTypingDiv.innerHTML = 'Bot is typing<span class="typing">|</span>';
-            chatbox.appendChild(botTypingDiv);
-            chatbox.scrollTop = chatbox.scrollHeight;
-
-            // Call backend
-            fetch('/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: message })
-            })
-            .then(response => response.json())
-            .then(data => {
-                botTypingDiv.innerHTML = 'Bot: ' + data.response;
-                chatbox.scrollTop = chatbox.scrollHeight;
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                botTypingDiv.innerHTML = 'Bot: Sorry, something went wrong.';
-                chatbox.scrollTop = chatbox.scrollHeight;
-            });
-        }
-    </script>
-    <footer style="text-align: center; margin-top: 40px; padding: 20px; color: #aaa; font-size: 14px;">
-    &copy; 2025 | Created by <strong>Vineet</strong>
-</footer>
-
+    <a href="#" class="small">Tip: Use a concise job description to get better keyword suggestions</a>
+  </div>
 </body>
-
 </html>
